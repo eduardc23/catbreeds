@@ -30,11 +30,8 @@ class SearchField extends StatelessWidget {
       controller: ctrl,
       hintText: hintText,
       onChanged: onChanged,
-      suffixIcon: IconButton(
-        icon: const Icon(Icons.search),
-        tooltip: 'Buscar',
-        onPressed: () => _handleSearch(ctrl, context),
-      ),
+      suffixIcon: const Icon(Icons.search),
+      onSuffixTap: () => _handleSearch(ctrl, context),
     );
   }
 }

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
+
+
 class AppTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String? hintText;
-  final String? label;
-  final bool obscureText;
-  final Widget? prefixIcon;
-  final Widget? suffixIcon;
-  final String? Function(String?)? validator;
+  final Icon? prefixIcon;
+  final Icon? suffixIcon;
+  final VoidCallback? onSuffixTap;
   final void Function(String)? onChanged;
   final bool enabled;
 
@@ -15,29 +17,46 @@ class AppTextField extends StatelessWidget {
     super.key,
     this.controller,
     this.hintText,
-    this.label,
-    this.obscureText = false,
     this.prefixIcon,
     this.suffixIcon,
-    this.validator,
+    this.onSuffixTap,
     this.onChanged,
     this.enabled = true,
   });
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildCupertino(BuildContext context) {
+    return CupertinoSearchTextField(
+      controller: controller,
+      placeholder: hintText,
+      onChanged: enabled ? onChanged : null,
+      enabled: enabled,
+      prefixIcon: prefixIcon ?? SizedBox(),
+      suffixIcon: suffixIcon ?? const Icon(CupertinoIcons.xmark_circle_fill),
+      onSuffixTap: onSuffixTap,
+      suffixMode: OverlayVisibilityMode.always,
+    );
+  }
+
+  Widget _buildMaterial(BuildContext context) {
     return TextFormField(
       controller: controller,
-      obscureText: obscureText,
-      validator: validator,
       onChanged: onChanged,
       enabled: enabled,
       decoration: InputDecoration(
         hintText: hintText,
-        labelText: label,
         prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
+        suffixIcon: onSuffixTap != null
+            ? IconButton(
+          icon: suffixIcon ?? const Icon(Icons.search),
+          onPressed: onSuffixTap,
+        )
+            : suffixIcon,
       ),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Platform.isIOS ? _buildCupertino(context) : _buildMaterial(context);
   }
 }
