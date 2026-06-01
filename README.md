@@ -1,4 +1,4 @@
-# Pocket yearbook.
+# Cat breeds app.
 Receive updates & events from your school
 
 ## Setting Up the Development Environment
