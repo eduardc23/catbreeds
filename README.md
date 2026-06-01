@@ -1,17 +1,6 @@
-# catbreeds
+# Pocket yearbook.
+Receive updates & events from your school
 
-A new Flutter project.
+## Setting Up the Development Environment
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The project is built using the framework **[Flutter, version 3.41.6 with Dart 3.11.6](https://flutter.dev/docs/get-started/install)**. Ensure that these are installed beforehand along with [**Java, Android SDK**](https://flutter.dev/docs/get-started/install/macos#android-setup), [**Xcode, and CocoaPods**](https://flutter.dev/docs/get-started/install/macos#ios-setup) to successfully compile and run the project on both Android and iOS. Whether using VSCode or Android Studio as your IDE, make sure to install two extensions or plugins named [**Flutter and Dart**](https://flutter.dev/docs/get-started/editor?tab=vscode).
